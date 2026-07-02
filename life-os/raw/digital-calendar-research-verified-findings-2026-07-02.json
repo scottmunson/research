@@ -1,0 +1,248 @@
+{
+  "question": "Research digital wall calendar displays for a design-conscious family kitchen (mid-2026 market). Requirements and context: (1) Primary function is displaying multiple Google Calendars (parents + kids, AI-automated event creation, heavy work travel — sync reliability is mission-critical; stale or silently-failed sync is disqualifying). (2) Aesthetics matter a lot — kitchen was just repainted, device sits near art and nice furniture; must not look junky or plasticky; simple/minimal is fine. (3) Strong preference for no subscription, but open if genuinely best; absolutely no ads. (4) Longevity/reliability valued over features — prefer products not dependent on a small startup surviving; willing to spend meaningfully ($300-700+) for something that lasts years. (5) Unclear whether touch input, chore charts, meal planning, photos etc. are needed — investigate what real owners actually use vs. abandon. Cover: Skylight Calendar (incl. Cal Max), Hearth Display, Cozyla, DAKboard, MagicMirror DIY, Mango Display, e-ink options (TRMNL, Invoke/Inkplate, Soracal, BOOX, visionect-style), tablet-based approaches (iPad/Pixel Tablet in a nice mount/frame, Fully Kiosk), Amazon Echo Show 15/21 and Google Nest Hub (ad/upsell concerns), Samsung Family Hub, and any notable 2025-2026 entrants. For each: hardware quality/appearance, Google Calendar sync mechanism and reliability track record (polling interval, auth breakage reports), subscription/ads model, company stability/longevity risk, what happens if the company dies (does device brick?), real owner sentiment from Reddit/forums/reviews (what features get used daily vs abandoned), input capability value in practice. Deliver: a primer teaching the landscape/categories, honest tradeoff analysis, and a specific recommendation (with runner-up and a DIY-lean alternative) for this family.",
+  "summary": "For a design-conscious family whose non-negotiable is reliable multi-account Google Calendar display, the verified evidence points to two polished mainstream options — Skylight (Cal Max, $629.99 + optional $79/yr Plus) and Hearth Display ($9/mo membership, but core Google Calendar sync works subscription-free and the device never bricks) — with real-owner evidence that the calendar view is the feature families actually use daily and that kid-usable touch entry gets genuine use. Skylight's Google sync is well-documented but has a critical setup trap: Two-Way Sync is opt-in, and skipping it means device-created events silently never reach Google Calendar; Google and iCloud get two-way treatment while Outlook/Cozi/Yahoo/school ICS feeds are one-way and can lag by hours. The no-subscription, longevity-proof alternative is TRMNL: one-time purchase, no ads, native Google Calendar plugin (15-min polling, 5-min on paid tier), GPL-3.0 open-source firmware and multi-language BYOS servers meaning it survives company death — but the flagship OG is a small 7.5\" grayscale desk device that cannot color-code family calendars, making it a DIY-lean compromise rather than a large wall calendar. Amazon Echo Show is disqualified for this family despite zero subscription cost because its home screen constantly rotates widgets, ads, and sponsored suggestions. On the family's stated criteria (sync reliability, no ads, longevity over features), Hearth's subscription-optional core calendar and Skylight-with-two-way-sync-enabled are the leading turnkey picks, with TRMNL/BYOS as the hedge against vendor mortality.",
+  "findings": [
+    {
+      "claim": "Skylight's Google Calendar two-way sync is opt-in at setup: if the user does not select Two-Way Sync when connecting Google, events created on the device silently fail to appear in Google Calendar; once enabled and events are associated with a synced calendar, Skylight claims edits propagate bidirectionally across app, device, and Google Calendar. Real owners report successful daily use syncing a main family Google Calendar plus subscribed school/learning-platform ICS calendars.",
+      "confidence": "high",
+      "sources": [
+        "https://skylight.zendesk.com/hc/en-us/articles/19197773155995-Skylight-Calendar-Two-Way-Sync-with-Google-Calendar",
+        "https://kellynolan.com/exploring-digital-calendar-displays-skylight-hearth-dakboard-and-more/"
+      ],
+      "evidence": "Skylight's official support article states verbatim: \"While syncing your Google Calendar, you'll need to select Two-Way Sync during set up or newly created events will not appear on your Google Calendar\" and \"Any changes you make to these events in-app, on device, or on your Google Calendar will be in sync.\" Users who synced one-way must delete and re-sync the calendar to enable two-way. An owner testimonial confirms the happy path: \"We have the Skylight and love it... sync it with my Google calendar that's my main family calendar... my sons' school calendars... display as well.\" For an AI-automation-heavy family, this means Google-side event creation displays reliably, but the setup-time toggle is a real silent-failure trap for device-created events.",
+      "vote": "3-0 (claims 0, 1); 3-0 (claim 14, medium verifier confidence on the anecdote)"
+    },
+    {
+      "claim": "Skylight treats calendar sources unequally: only Google and iCloud get two-way sync; Outlook, Yahoo, Cozi, and school calendars are one-way (school calendars via subscribed ICS URL feeds). ICS-type sources across the whole wall-display category (school calendars, Cozi, Yahoo, some Outlook) refresh at long polling intervals, so an upstream change (e.g., a school rescheduling an event) may not appear on the wall display for hours.",
+      "confidence": "high",
+      "sources": [
+        "https://calendarbridge.com/blog/how-to-fix-sync-issues-on-the-most-popular-digital-family-calendars/",
+        "https://skylight.zendesk.com/hc/en-us/articles/19197773155995-Skylight-Calendar-Two-Way-Sync-with-Google-Calendar"
+      ],
+      "evidence": "Verifiers corroborated the CalendarBridge blog against Skylight's own docs: two-way sync articles exist only for Google and iCloud; article 35986090425627 lists Outlook/Yahoo/Cozi as one-way; school calendars attach via ICS URL (article 4416124481819). Independent sources document ICS subscription feeds polling at multi-hour intervals (Google refreshes subscribed ICS every ~8-24h). Practical upshot for this family: keep everything in native Google Calendars (which sync fast and two-way) and avoid routing kid schedules through ICS feeds where staleness matters.",
+      "vote": "3-0 (claims 16, 17)"
+    },
+    {
+      "claim": "Skylight Calendar Max costs $629.99 (aluminum 27\" variant at Best Buy) without the Plus Plan, and its best features — meal planning, photo screensavers, deeper customization, Magic Import — require the $79/year Skylight Plus subscription; a reviewing owner says this makes an already pricey device feel more expensive. Basic Google Calendar sync works without Plus.",
+      "confidence": "high",
+      "sources": [
+        "https://www.blesserhouse.com/our-family-tried-the-skylight-calendar-heres-what-we-loved-didnt/",
+        "https://wetried.it/best-smart-display/"
+      ],
+      "evidence": "Owner review: \"The Skylight Calendar Max is pricey, and having to tack on a subscription for the 'good' features makes it feel even more expensive.\" Verifiers corroborated the $629.99 price via Best Buy listings (classic-white variant $599.99 at some retailers), and the paywall structure via Skylight's own Zendesk (meal planning \"only available with Calendar Plus subscription\") plus 2026 reviews confirming $79/yr gates Magic Import, photo screensaver, and rewards. Note: a separate blog claim that Skylight costs $300/$600 plus a $40/yr subscription was refuted 0-3 — the $79/yr figure is the verified one.",
+      "vote": "3-0 (claims 15, 18)"
+    },
+    {
+      "claim": "Hearth Display's Family Membership costs $9.00/month (annual $7.20/mo billed $86.40/yr; 2-year $6.48/mo; 3-year $5.76/mo — up to 36% off), but the device does not brick without it: calendar viewing, external calendar syncing (Google/iCal/Outlook), unlimited family profiles, and color coding all work with no membership. Premium features — routines, to-dos/task management, meal planning, custom rewards, and the AI 'Hearth Helper' — are disabled without membership.",
+      "confidence": "high",
+      "sources": [
+        "https://hearthdisplay.com/pages/membership",
+        "https://hearth.zendesk.com/hc/en-us/articles/34947617878803-Using-Hearth-Display-Without-Family-Membership"
+      ],
+      "evidence": "Hearth's own pages state: \"Every Hearth Display comes with core features like calendars, calendar syncing, and unlimited profiles—no membership required\" and \"All families regardless of membership status have access to: Unlimited family profiles... color coding customization... shared family calendar (including your current digital calendars – everything can be synced with Hearth).\" Premium gating confirmed verbatim: \"The Family Membership unlocks... Hearth Helper (our AI-powered helper), To-Dos, Routines, meal planning, custom rewards, and more.\" Verifiers noted one caveat: initial setup requires activating the 30-day free trial, but it can be canceled and calendar sync continues. This directly answers the family's 'what happens if the subscription lapses' concern: the mission-critical Google Calendar display function is not subscription-gated.",
+      "vote": "3-0 on all five claims (2, 3, 4, 5, 6)"
+    },
+    {
+      "claim": "Real-owner usage evidence for Hearth: in a long-term (1-1.5 year) owner household, the calendar view is by far the single most-used feature, used by adults and kids alike, and on-screen event entry is simple enough that the reviewer's children add calendar events themselves — evidence that the core calendar (not ancillary chore/meal features) is what families actually use daily, and that touch input gets genuine use rather than being abandoned.",
+      "confidence": "medium",
+      "sources": [
+        "https://www.forbes.com/sites/forbes-personal-shopper/article/hearth-display-ode/"
+      ],
+      "evidence": "Forbes Vetted hands-on review: \"The calendar is by far the most used tab of the Hearth Display in my house, by adults and kids alike\" and \"Adding things to the calendar is easy enough on the display that my kids now do it on their own, and it also syncs to both my Google and Apple calendars.\" Corroborated by Today's Parent (a 5-year-old tester easily adding events on the 27\" touchscreen). Rated medium despite 3-0 votes because it rests on reviewer anecdotes in affiliate commerce content, not systematic usage data — though the pattern (calendar dominates, extras fade) matched across multiple independent reviews per verifiers.",
+      "vote": "3-0 (claims 11, 12)"
+    },
+    {
+      "claim": "Counter-signal on Hearth: at least one owner reports the device is noticeably laggy/slow to respond compared to a phone or iPad, and regrets buying it over a Skylight (having bought it only because it was the only large option at the time); the source blog notes multiple Hearth owners complained about slowness, and an independent review separately calls on-device editing 'clunky'.",
+      "confidence": "low",
+      "sources": [
+        "https://kellynolan.com/exploring-digital-calendar-displays-skylight-hearth-dakboard-and-more/"
+      ],
+      "evidence": "Quote (community member relayed in Kelly Nolan's June 2025 comparison post): \"We have the Hearth as well and I bought it because it was the only large option at the time and now I'm annoyed and wishing we had the Skylight. It's a bit clunky and slow-ish to respond v. a phone or iPad.\" Verifiers found independent corroboration (themillennialsahm.com calls on-device editing \"clunky\"). Low confidence because it is a secondhand anonymous anecdote from mid-2025; software updates since could have improved responsiveness. Still relevant to a family weighing Hearth vs Skylight on hardware polish.",
+      "vote": "3-0 (claim 13)"
+    },
+    {
+      "claim": "TRMNL is the no-subscription, company-death-proof option: devices are one-time purchase with no recurring fees and no ads; a native Google Calendar plugin polls at a user-set interval (15-minute minimum on standard accounts, 5-minute on the optional ~$5/mo TRMNL+ tier); firmware is open source (GPL-3.0, actively maintained as of July 2026) with free BYOS (bring-your-own-server) guides and official server clients in Ruby, Python, PHP, Node, and Elixir — so the device keeps working self-hosted even if the company's cloud shuts down. However, the flagship TRMNL OG is a small 7.5\" 800x480 4-level-grayscale e-ink desk device (soft-touch ABS, steel kickstand, months-long battery) — not a large wall-mounted family calendar, and it cannot color-code multiple family calendars.",
+      "confidence": "high",
+      "sources": [
+        "https://trmnl.com/",
+        "https://github.com/usetrmnl/firmware",
+        "https://docs.trmnl.com/go/diy/byos"
+      ],
+      "evidence": "Verifiers went beyond the vendor page: github.com/usetrmnl/firmware is GPL-3.0 with release v1.8.9 dated 2026-07-02; the usetrmnl org hosts BYOS servers matching the exact claimed language list (terminus, byos_sinatra, byos_django, byos_laravel, byos_node, byos_phoenix). No-subscription pricing ($139 OG; $219 TRMNL X 10.3\", shipping April 2026) corroborated by The Gadgeteer, SparkFun, and Feb 2026 reviews; the only extra is a one-time $50 perpetual BYOD license for DIY hardware. Refresh tiering confirmed by TRMNL help center: \"By default, accounts have a 15 minute minimum refresh rate, but with TRMNL+, this can be as low as 5 minutes.\" Form-factor specs corroborated by three retailers. For this family: unmatched on longevity and no-subscription criteria, but the 7.5\" grayscale form factor fails the multi-calendar color-coded kitchen wall display requirement (TRMNL X at 10.3\" is still 16-level grayscale). Best positioned as the DIY-lean alternative, not the primary pick.",
+      "vote": "3-0 (claims 7, 8, 9); 2-1 (claim 10, form factor — dissent was over 'flagship' labeling and wall-mountability, not the substantive specs)"
+    },
+    {
+      "claim": "Ad-supported smart displays are disqualified for this use case: the Amazon Echo Show constantly rotates widgets, ads, and sponsored suggestions on its home screen (workarounds reduce but do not eliminate this), making it poor as a dedicated at-a-glance family calendar even though it — like the Google Nest Hub — carries no subscription fee.",
+      "confidence": "high",
+      "sources": [
+        "https://wetried.it/best-smart-display/"
+      ],
+      "evidence": "Quote: \"The Echo Show is constantly rotating widgets, ads, and suggestions, which is great for a kitchen Alexa and bad for 'is soccer practice Tuesday or Wednesday?'\" Verifiers independently corroborated with Tom's Guide (\"obnoxious full-screen ads are making the Amazon Echo Show useless\"), Android Police, and PiunikaWeb (Dec 2025) documenting sponsored inserts tied to Amazon's Alexa Native / Home Screen Display ad programs, with ads even in Photo Frame mode; the Echo Show 15's pinnable calendar widget does not stop rotating sponsored content. Given the family's absolute no-ads requirement, Echo Show is out; Nest Hub avoids the subscription but was not verified as a viable dedicated calendar either.",
+      "vote": "3-0 (claims 18, 19)"
+    }
+  ],
+  "caveats": "Coverage gap is the biggest caveat: the 20 surviving claims cover only Skylight, Hearth, TRMNL, and Echo Show/Nest Hub — no verified claims survived for Cozyla, DAKboard, MagicMirror DIY, Mango Display, BOOX/Inkplate/Soracal/Visionect e-ink, Samsung Family Hub, or tablet-in-a-frame approaches, so the final report's treatment of those categories rests on unverified research, and the recommendation is necessarily drawn from the verified subset. Much of the Skylight and Hearth evidence is vendor self-documentation (support articles, membership pages): it reliably establishes policy (what is subscription-gated, what sync modes exist) but not real-world sync reliability, auth-token breakage rates, or polling intervals — the mission-critical reliability question is answered only by anecdote. Several primary pages (hearthdisplay.com, hearth.zendesk.com, kellynolan.com, blesserhouse.com, calendarbridge.com, trmnl.com) returned 403 to direct fetch and were verified via search-engine-indexed text, which matched supplied quotes but is one step removed. Owner-sentiment findings are single-household anecdotes, partly from affiliate commerce content (Forbes Vetted) or secondhand blog testimonials; the Hearth lag report dates to mid-2025 and may be stale. Pricing is time-sensitive mid-2026 data ($629.99 Cal Max is one variant/retailer; Skylight classic white is $599.99 elsewhere; TRMNL X was still in pre-ship April 2026 window). Five refuted claims (0-3 or 1-2 votes) show blogs in this space frequently get pricing and sync details wrong — notably the refuted claim that two-way Skylight sync requires a per-event manual calendar selection, and a blog's incorrect $40/yr Skylight subscription figure. Nothing verified addresses what happens to Skylight or Hearth devices if those companies shut down (cloud dependency / brick risk), nor hardware materials/aesthetics beyond the Cal Max aluminum variant.",
+  "openQuestions": [
+    "What happens to Skylight and Hearth devices if the companies fold — are they cloud-dependent and do they brick, and how do their company-stability profiles (funding, ownership) compare? No surviving claim addresses this, despite it being a core requirement.",
+    "What is the actual Google Calendar polling/push interval and real-world auth-breakage rate for Skylight and Hearth two-way sync (as opposed to vendor claims and single-owner anecdotes)? The 'stale or silently-failed sync is disqualifying' criterion remains only anecdotally answered.",
+    "How do the unverified categories — DAKboard, Cozyla, Mango Display, MagicMirror DIY, large-format color e-ink, and a premium tablet-in-a-frame with Fully Kiosk — actually compare on sync reliability and aesthetics? None survived verification, so the DIY-lean alternative recommendation beyond TRMNL rests on thinner evidence.",
+    "Does Hearth's 'membership required for initial setup, cancelable after' flow have any hidden re-activation or feature-loss traps over multi-year ownership (e.g., after a factory reset or account change)?"
+  ],
+  "refuted": [
+    {
+      "claim": "Even with Two-Way Sync enabled, an event created on the Skylight device or app only propagates to Google Calendar if the user manually selects the relevant 'Synced Calendar' at event-creation time — a per-event step whose omission causes the event to stay local to Skylight.",
+      "vote": "1-2",
+      "source": "https://skylight.zendesk.com/hc/en-us/articles/19197773155995-Skylight-Calendar-Two-Way-Sync-with-Google-Calendar"
+    },
+    {
+      "claim": "The article states Skylight pricing as roughly $300 for the smaller display plus a $40/year subscription, and about $600 for the larger size plus the same $40/year subscription (i.e., Skylight carries a recurring subscription fee at both sizes).",
+      "vote": "0-3",
+      "source": "https://kellynolan.com/exploring-digital-calendar-displays-skylight-hearth-dakboard-and-more/"
+    },
+    {
+      "claim": "Google Calendar is the only calendar service with full two-way sync on the Skylight Calendar; Outlook, Apple, Cozi, and Yahoo work only via a clunkier one-way arrangement.",
+      "vote": "0-3",
+      "source": "https://www.blesserhouse.com/our-family-tried-the-skylight-calendar-heres-what-we-loved-didnt/"
+    },
+    {
+      "claim": "The Skylight Calendar has no meaningful offline mode: calendar functionality stops working when the home internet connection goes down.",
+      "vote": "0-3",
+      "source": "https://www.blesserhouse.com/our-family-tried-the-skylight-calendar-heres-what-we-loved-didnt/"
+    },
+    {
+      "claim": "Digital wall calendars (Skylight, Cozyla, Hearth, Apolosign) are display-side mirrors that pull from source calendars (Google, iCloud, Outlook, Cozi, school/URL feeds) and offer no way to reliably fix or manage sync problems on the device itself — display accuracy depends entirely on the source calendars.",
+      "vote": "0-3",
+      "source": "https://calendarbridge.com/blog/how-to-fix-sync-issues-on-the-most-popular-digital-family-calendars/"
+    }
+  ],
+  "unverified": [],
+  "sources": [
+    {
+      "url": "https://mccagues.com/skylight-calendar-alternatives",
+      "quality": "unreliable",
+      "angle": "broad/primary market landscape",
+      "claimCount": 0
+    },
+    {
+      "url": "https://mccagues.com/best-digital-wall-calendar",
+      "quality": "unreliable",
+      "angle": "broad/primary market landscape",
+      "claimCount": 0
+    },
+    {
+      "url": "https://kellynolan.com/exploring-digital-calendar-displays-skylight-hearth-dakboard-and-more/",
+      "quality": "blog",
+      "angle": "broad/primary market landscape",
+      "claimCount": 5
+    },
+    {
+      "url": "https://www.blesserhouse.com/our-family-tried-the-skylight-calendar-heres-what-we-loved-didnt/",
+      "quality": "blog",
+      "angle": "broad/primary market landscape",
+      "claimCount": 5
+    },
+    {
+      "url": "https://cybernews.com/reviews/skylight-calendar-alternatives/",
+      "quality": "unreliable",
+      "angle": "broad/primary market landscape",
+      "claimCount": 0
+    },
+    {
+      "url": "https://mangodisplay.com/best-skylight-calendar-alternatives/",
+      "quality": "unreliable",
+      "angle": "broad/primary market landscape",
+      "claimCount": 0
+    },
+    {
+      "url": "https://calendarbridge.com/blog/how-to-fix-sync-issues-on-the-most-popular-digital-family-calendars/",
+      "quality": "blog",
+      "angle": "sync reliability / failure modes",
+      "claimCount": 5
+    },
+    {
+      "url": "https://www.thequalityedit.com/articles/hearth-vs-skylight-review",
+      "quality": "unreliable",
+      "angle": "sync reliability / failure modes",
+      "claimCount": 0
+    },
+    {
+      "url": "https://skylight.zendesk.com/hc/en-us/articles/19197773155995-Skylight-Calendar-Two-Way-Sync-with-Google-Calendar",
+      "quality": "primary",
+      "angle": "sync reliability / failure modes",
+      "claimCount": 5
+    },
+    {
+      "url": "https://bsimbframes.com/blogs/bsimb-blogs/fix-skylight-calendar-sync-issues-google-iphone-guide",
+      "quality": "unreliable",
+      "angle": "sync reliability / failure modes",
+      "claimCount": 0
+    },
+    {
+      "url": "https://www.forbes.com/sites/forbes-personal-shopper/article/hearth-display-ode/",
+      "quality": "secondary",
+      "angle": "real owner sentiment / feature abandonment",
+      "claimCount": 5
+    },
+    {
+      "url": "https://www.babblewithbrooke.com/post/digital-calendar",
+      "quality": "unreliable",
+      "angle": "real owner sentiment / feature abandonment",
+      "claimCount": 0
+    },
+    {
+      "url": "https://wetried.it/best-smart-display/",
+      "quality": "blog",
+      "angle": "subscription/ads and company-death brick risk",
+      "claimCount": 5
+    },
+    {
+      "url": "https://hearthdisplay.com/pages/membership",
+      "quality": "primary",
+      "angle": "subscription/ads and company-death brick risk",
+      "claimCount": 4
+    },
+    {
+      "url": "https://hearth.zendesk.com/hc/en-us/articles/34947617878803-Using-Hearth-Display-Without-Family-Membership",
+      "quality": "primary",
+      "angle": "subscription/ads and company-death brick risk",
+      "claimCount": 4
+    },
+    {
+      "url": "https://hometechhacker.com/trmnl-og-e-ink-dashboard-review-a-focused-battery-powered-family-status-board/",
+      "quality": "blog",
+      "angle": "design-forward / e-ink and DIY alternatives",
+      "claimCount": 5
+    },
+    {
+      "url": "https://shop.invisible-computers.com/products/invisible-calendar",
+      "quality": "unreliable",
+      "angle": "design-forward / e-ink and DIY alternatives",
+      "claimCount": 0
+    },
+    {
+      "url": "https://dakboard.com/site",
+      "quality": "unreliable",
+      "angle": "design-forward / e-ink and DIY alternatives",
+      "claimCount": 0
+    },
+    {
+      "url": "https://trmnl.com/",
+      "quality": "primary",
+      "angle": "design-forward / e-ink and DIY alternatives",
+      "claimCount": 5
+    }
+  ],
+  "stats": {
+    "angles": 5,
+    "sourcesFetched": 19,
+    "claimsExtracted": 48,
+    "claimsVerified": 25,
+    "confirmed": 20,
+    "killed": 5,
+    "unverified": 0,
+    "afterSynthesis": 8,
+    "urlDupes": 9,
+    "budgetDropped": 2,
+    "agentCalls": 101
+  }
+}
